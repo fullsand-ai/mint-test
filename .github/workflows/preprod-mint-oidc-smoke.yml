@@ -14,7 +14,6 @@ concurrency:
 jobs:
   mint-smoke:
     uses: fullsend-ai/fullsend/.github/workflows/preprod-mint-oidc-smoke.yml@preprod-mint-oidc-smoke
-    timeout-minutes: 5
     permissions:
       contents: read
       id-token: write
