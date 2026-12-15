@@ -1,0 +1,22 @@
+# Temporary caller shim for the pre-prod mint OIDC smoke.
+name: Pre-prod Mint OIDC Smoke
+
+on:
+  push:
+    branches: [preprod-mint-oidc-smoke]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mint-smoke:
+    uses: fullsend-ai/fullsend/.github/workflows/preprod-mint-oidc-smoke.yml@preprod-mint-oidc-smoke
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    with:
+      mint_url: https://pre-prod-mint.fullsend.sh
