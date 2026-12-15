@@ -1,4 +1,4 @@
-# Temporary caller shim for the pre-prod mint OIDC smoke.
+# Temporary caller shim for the pre-prod mint OIDC smoke; requests only a read-scoped token.
 name: Pre-prod Mint OIDC Smoke
 
 on:
